@@ -4,6 +4,8 @@ import com.google.gson.Gson;
 import com.google.inject.Provides;
 import com.mjhylkema.TeleportMaps.components.NecklaceOfPassageMap;
 import com.mjhylkema.TeleportMaps.components.adventureLog.AdventureLogComposite;
+import com.mjhylkema.TeleportMaps.components.chatOptions.BookOfTheDeadMap;
+import com.mjhylkema.TeleportMaps.components.chatOptions.ChatOptionsComposite;
 import com.mjhylkema.TeleportMaps.components.IMap;
 import com.mjhylkema.TeleportMaps.components.MagicCarpetMap;
 import com.mjhylkema.TeleportMaps.components.adventureLog.MinecartMap;
@@ -72,7 +74,11 @@ public class TeleportMapsPlugin extends Plugin
 	@Inject
 	private NecklaceOfPassageMap necklaceOfPassageMap;
 	@Inject
+	private BookOfTheDeadMap bookOfTheDeadMap;
+	@Inject
 	AdventureLogComposite adventureLogComposite;
+	@Inject
+	ChatOptionsComposite chatOptionsComposite;
 
 	private List<IMap> mapComponents;
 
@@ -83,13 +89,15 @@ public class TeleportMapsPlugin extends Plugin
 		this.spriteManager.addSpriteOverrides(spriteDefinitions);
 		this.clientThread.invokeLater(() -> SpriteVariants.register(this.client, spriteDefinitions));
 
-		this.mapComponents = Arrays.asList(mushtreeMap, adventureLogComposite, spiritTreeMap, xericsMap, minecartMap, obeliskMap, skillsNecklaceMap, magicCarpetMap, necklaceOfPassageMap);
+		this.mapComponents = Arrays.asList(mushtreeMap, adventureLogComposite, spiritTreeMap, xericsMap, minecartMap, obeliskMap, skillsNecklaceMap, magicCarpetMap, necklaceOfPassageMap, chatOptionsComposite, bookOfTheDeadMap);
 
 		this.adventureLogComposite.addAdventureLogMap(spiritTreeMap);
 		this.adventureLogComposite.addAdventureLogMap(xericsMap);
 		this.adventureLogComposite.addAdventureLogMap(minecartMap);
 		this.adventureLogComposite.addAdventureLogMap(obeliskMap);
 		this.adventureLogComposite.addAdventureLogMap(skillsNecklaceMap);
+
+		this.chatOptionsComposite.addChatOptionsMap(bookOfTheDeadMap);
 
 		this.mapComponents.forEach(mapComponent -> eventBus.register(mapComponent));
 	}
@@ -98,6 +106,7 @@ public class TeleportMapsPlugin extends Plugin
 	protected void shutDown()
 	{
 		this.mapComponents.forEach(mapComponent -> eventBus.unregister(mapComponent));
+		this.clientThread.invokeLater(this.chatOptionsComposite::destroyInterface);
 	}
 
 	public  <T> T loadDefinitionResource(Class<T> classType, String resource)

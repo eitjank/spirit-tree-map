@@ -223,5 +223,17 @@
     "hoverSpriteId": -19902,
     "selectedSpriteId": -19903,
     "disabledSpriteId": -19904
+  },
+  {
+    "spriteId": -20000,
+    "fileName": "/BookOfTheDeadMap/BookOfTheDead.png",
+    "hoverSpriteId": -20001,
+    "disabledSpriteId": -20002
+  },
+  {
+    "spriteId": -20003,
+    "fileName": "/BookOfTheDeadMap/Memoirs.png",
+    "hoverSpriteId": -20004,
+    "disabledSpriteId": -20005
   }
 ]
